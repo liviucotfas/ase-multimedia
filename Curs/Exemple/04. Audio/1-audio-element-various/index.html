@@ -24,15 +24,20 @@
                 alert("playing");
             });
 
+            audio.addEventListener('durationchange', ()=>{
+                console.log(audio.duration);
+            });
+
+            // audio.addEventListener('timeupdate', ()=>{
+            //     console.log(audio.currentTime);
+            // });
+
             document.querySelector("#test")
                 .addEventListener("click", function(){
 
                    audio.src = "Bolero.mp3";
-
-                    //alert(audio.currentTime);
-                    //alert(audio.duration);
-                    alert(audio.src);
-                    alert(audio.currentSrc);
+                    //alert(audio.src);
+                    //alert(audio.currentSrc);
                     //alert(audio.paused);
                     //alert(audio.readyState);
                     //audio.volume = 0.7;
