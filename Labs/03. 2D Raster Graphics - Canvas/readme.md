@@ -23,16 +23,17 @@
 - loading an image using the clipboard;
 - drawing the histogram for an image;
 - applying various effects on an image;
-- saving the content of the canvas as a `*.png` or `.jpeg` file.
+- saving the content of the canvas as a `*.png` or `*.jpeg` file.
 ##  2. <a name='Documentation'></a>Documentation
-- HTML5 Canvas: <https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Using_images>
+- Canvas API: <https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API>
+- HTML `<canvas>` element: <https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas>
+- `HTMLCanvasElement` interface: <https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement>
 - (optional) HTML Living Standard: <https://html.spec.whatwg.org/#the-canvas-element>
 
 ##  3. <a name='Demos'></a>Demos
--   Capture image from the web cam:
-    <https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Taking_still_photos>
--   Image zoom: <http://phrogz.net/tmp/canvas_image_zoom.html>
--   Image effects: <http://www.html5rocks.com/en/tutorials/canvas/imagefilters/>
+- Capture image from the web cam: <https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Taking_still_photos>
+- Image zoom: <http://phrogz.net/tmp/canvas_image_zoom.html>
+- Image effects: <http://www.html5rocks.com/en/tutorials/canvas/imagefilters/>
 - Slideshow: <https://www.google.com/logos/2016/slideshow/slideshow.html?doodle=holidays-2017-day-2&hl=fr>
 
 ##  4. <a name='Assignments'></a>Assignments
@@ -312,6 +313,6 @@ The goal of the example is to create a histogram for an image loaded using drag 
 
 ##  5. Bibliography
 - HTML5 Canvas: <https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Using_images>
--   [Canvas Pocket Reference](http://ase.softmentor.ro/Multimedia/resurse/OReilly%20-%20Canvas%20Pocket%20Reference.pdf) -  Chapter 1.
+- [Canvas Pocket Reference](http://ase.softmentor.ro/Multimedia/resurse/OReilly%20-%20Canvas%20Pocket%20Reference.pdf) -  Chapter 1.
 - (optional) HTML Living Standard: <https://html.spec.whatwg.org/#the-canvas-element>
 - Graphics on the web: <https://developer.mozilla.org/en-US/docs/Web/Guide/Graphics>
