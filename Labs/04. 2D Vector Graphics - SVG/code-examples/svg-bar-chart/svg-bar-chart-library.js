@@ -15,7 +15,7 @@ export class BarChart{
 
     /**
      * Displays the bar chart
-     * @param {Array<[string, number]> | null} [data] An empty array, null, or an omitted value clears the chart.
+     * @param {Array<{label: string, value: number}> | null} [data] An empty array, null, or an omitted value clears the chart.
      * @returns {void}
      */
     draw(data){
@@ -29,14 +29,11 @@ export class BarChart{
         // Add the bars
         const barWidth = this.#svg.clientWidth / data.length;
 
-        const maxValue = Math.max(...data.map(([, value]) => value));
+        const maxValue = Math.max(...data.map(({ value }) => value));
         const f = maxValue === 0 ? 0 : this.#svg.clientHeight / maxValue;
 
         for(let i=0; i<data.length; i++){
-            const element = data[i];
-
-            const label = element[0];
-            const value = element[1];
+            const { label: labelText, value } = data[i];
 
             const barHeight = value * f * 0.9;
             const barY = this.#svg.clientHeight - barHeight;
@@ -55,12 +52,12 @@ export class BarChart{
             bar.setAttribute('stroke', 'black');
             this.#svg.appendChild(bar);
 
-            const text = document.createElementNS(this.#svgns, 'text');
-            text.textContent = label;
-            text.setAttribute('x', barX + barWidth / 2);
-            text.setAttribute('y', this.#svg.clientHeight - 5);
-            text.setAttribute('text-anchor', 'middle');
-            this.#svg.appendChild(text);
+            const label = document.createElementNS(this.#svgns, 'text');
+            label.textContent = labelText;
+            label.setAttribute('x', barX + barWidth / 2);
+            label.setAttribute('y', this.#svg.clientHeight - 5);
+            label.setAttribute('text-anchor', 'middle');
+            this.#svg.appendChild(label);
         }
     }
     #createSVG(){

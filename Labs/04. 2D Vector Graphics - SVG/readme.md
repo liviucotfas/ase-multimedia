@@ -117,9 +117,9 @@ To build it yourself, create a folder called `svg-bar-chart` and follow the step
         import { BarChart } from './svg-bar-chart-library.js';
 
         const data = [
-            ['Label 1', 1],
-            ['Label 2', 2],
-            ['Label 3', 3],
+            { label: 'Label 1', value: 1 },
+            { label: 'Label 2', value: 2 },
+            { label: 'Label 3', value: 3 },
         ];
 
         const barChart = new BarChart(document.getElementById("barChart"));
@@ -149,7 +149,7 @@ To build it yourself, create a folder called `svg-bar-chart` and follow the step
     ```JavaScript
     /**
      * Displays the supplied labels and values.
-     * @param {Array<[string, number]> | null} [data] An empty array, null, or an omitted value clears the chart.
+     * @param {Array<{label: string, value: number}> | null} [data] An empty array, null, or an omitted value clears the chart.
      * @returns {void}
      */
     draw(data){
@@ -209,12 +209,12 @@ To build it yourself, create a folder called `svg-bar-chart` and follow the step
 
     In the 400-pixel-high sample chart, the tallest bar has `barHeight = 400 × 0.9 = 360` pixels. SVG's y-coordinate increases downward from the top, so the bar starts at `barY = 400 − 360 = 40` and extends down to the baseline at `y = 400`.
 
-    Passing `[]`, `undefined`, or `null` clears the bars and labels. Calling `draw()` without an argument does the same. The check `data == null` covers both `null` and `undefined`. For nonempty data, this example assumes `[label, value]` pairs with finite, nonnegative values. When every value is zero, the scale factor is zero so each label is drawn with a zero-height bar. It uses a fixed-size container. A complete library would validate input and update its geometry when the container is resized.
+    Passing `[]`, `undefined`, or `null` clears the bars and labels. Calling `draw()` without an argument does the same. The check `data == null` covers both `null` and `undefined`. For nonempty data, this example assumes objects with a string `label` and a finite, nonnegative numeric `value`. When every value is zero, the scale factor is zero so each label is drawn with a zero-height bar. It uses a fixed-size container. A complete library would validate input and update its geometry when the container is resized.
 
     ```JavaScript
     /**
      * Displays the supplied labels and values.
-     * @param {Array<[string, number]> | null} [data] An empty array, null, or an omitted value clears the chart.
+     * @param {Array<{label: string, value: number}> | null} [data] An empty array, null, or an omitted value clears the chart.
      * @returns {void}
      */
     draw(data){
@@ -228,13 +228,12 @@ To build it yourself, create a folder called `svg-bar-chart` and follow the step
         // Add the bars
         const barWidth = this.#svg.clientWidth / data.length;
 
-        const maxValue = Math.max(...data.map(([, value]) => value));
+        const maxValue = Math.max(...data.map(({ value }) => value));
         const f = maxValue === 0 ? 0 : this.#svg.clientHeight / maxValue;
 
         for(let i=0; i<data.length; i++){
 
-            const label = data[i][0];
-            const value = data[i][1];
+            const { label: labelText, value } = data[i];
 
             const barHeight = value * f * 0.9;
             const barY = this.#svg.clientHeight - barHeight;
@@ -269,15 +268,15 @@ To build it yourself, create a folder called `svg-bar-chart` and follow the step
 9. Inside the `draw()` loop, add the following code immediately after `this.#svg.appendChild(bar)` to display each label. The `x` coordinate is the center of the category's slot, and `text-anchor="middle"` centers the text on that coordinate.
 
     ```JavaScript
-    const text = document.createElementNS(this.#svgns, 'text');
-    text.textContent = label;
-    text.setAttribute('x', barX + barWidth / 2);
-    text.setAttribute('y', this.#svg.clientHeight - 5);
-    text.setAttribute('text-anchor', 'middle');
-    this.#svg.appendChild(text);
+    const label = document.createElementNS(this.#svgns, 'text');
+    label.textContent = labelText;
+    label.setAttribute('x', barX + barWidth / 2);
+    label.setAttribute('y', this.#svg.clientHeight - 5);
+    label.setAttribute('text-anchor', 'middle');
+    this.#svg.appendChild(label);
     ```
 
->**Remarks:** To reuse the library, provide a container with explicit dimensions, import `BarChart` from `svg-bar-chart-library.js` in a module script, instantiate the class with the container, and call `draw()` with an array of `[label, value]` pairs that meets the assumptions in step 7. Page CSS is optional and can customize the library's default appearance through the `.bar` class.
+>**Remarks:** To reuse the library, provide a container with explicit dimensions, import `BarChart` from `svg-bar-chart-library.js` in a module script, instantiate the class with the container, and call `draw()` with an array of `{ label, value }` objects that meets the assumptions in step 7. Page CSS is optional and can customize the library's default appearance through the `.bar` class.
 
 ##  5. <a name='Assignmentforyoutotry'></a>Assignment (for you to try)
 The Google Charts library supports many more features than our library, as you can see in the screenshot below.
